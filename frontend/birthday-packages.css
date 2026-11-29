@@ -444,6 +444,39 @@
     text-align: center;
 }
 
+/* =====================================
+   BIRTHDAY NUMBER BALLOON LAYER
+===================================== */
+
+#birthday-number-layer {
+    position: absolute;
+
+    left: 4%;
+    top: 39%;
+
+    width: 23%;
+    height: 26%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 2px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.birthday-number-balloon {
+    width: auto;
+    height: 100%;
+
+    min-width: 0;
+    max-width: 100%;
+
+    object-fit: contain;
+}
+
 
 /* =====================================
    RESPONSIVE LAYOUT
