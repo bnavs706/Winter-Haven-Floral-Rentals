@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events | Haven Floral Rentals</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="event.css">
 </head>
 
 <body>
@@ -28,6 +30,7 @@
     <main class="event-page">
 
         <section class="event-intro">
+
             <p class="section-label">HAVEN FLORAL RENTALS</p>
 
             <h1>Plan Your Event</h1>
@@ -36,44 +39,72 @@
                 Choose your event type and begin creating a floral
                 design made for your celebration.
             </p>
+
         </section>
 
         <section class="event-options">
 
-            <a href="#" class="event-card">
-                <h2>Wedding</h2>
-                <p>Explore floral designs for your wedding day.</p>
+            <!-- WEDDING -->
+
+            <a href="availability.html?flow=wedding"
+               class="event-card wedding-event-card">
+
+                <img
+                    src="images/wedding_arches/wedding-cover.jpg"
+                    alt="Wedding ceremony floral arrangement"
+                >
+
+                <div class="wedding-card-content">
+                    <h2>Wedding</h2>
+                    <p>Explore floral designs for your wedding day.</p>
+                </div>
+
             </a>
 
+
+            <!-- BRIDAL SHOWER -->
+
             <a href="#" class="event-card">
+
                 <h2>Bridal Shower</h2>
+
                 <p>Create a floral setting for your celebration.</p>
+
             </a>
 
-            <a href="availability.html?flow=birthday" 
-                class="event-card birthday-event-card">
 
-                    <img 
-                        src="images/birthday-card.jpg"
-                        alt="Birthday backdrop"
-                    >
+            <!-- BIRTHDAY PARTY -->
 
-                    <div class="birthday-card-content">
-                        <h2>Birthday Party</h2>
-                        <p>View birthday package.</p>
+            <a href="availability.html?flow=birthday"
+               class="event-card birthday-event-card">
 
-                    </div>
+                <img
+                    src="images/birthday-card.jpg"
+                    alt="Birthday backdrop"
+                >
+
+                <div class="birthday-card-content">
+                    <h2>Birthday Party</h2>
+                    <p>View birthday package.</p>
+                </div>
+
             </a>
 
         </section>
 
+
+        <!-- DESIGN YOUR ARCH -->
+
         <section class="arch-builder-link">
+
             <p>CREATE SOMETHING YOUR OWN</p>
+
             <h2>Design Your Arch</h2>
 
             <a href="availability.html" class="button primary-button">
                 Start Designing
             </a>
+
         </section>
 
     </main>

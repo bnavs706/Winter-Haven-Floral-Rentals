@@ -1,0 +1,63 @@
+/* Wedding arch color swatches */
+
+.wedding-swatch {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 1px solid #c6a15b;
+}
+
+.wedding-swatch.blue {
+    background: linear-gradient(
+        135deg, #547c9c, #b6cbdc, #ffffff
+    );
+}
+
+.wedding-swatch.gold {
+    background: linear-gradient(
+        135deg, #d4a928, #f5d96e, #ffffff
+    );
+}
+
+.wedding-swatch.pink {
+    background: linear-gradient(
+        135deg, #dba1ae, #f4cbd3, #ffffff
+    );
+}
+
+.wedding-swatch.purple {
+    background: linear-gradient(
+        135deg, #542c70, #b29acc, #ffffff
+    );
+}
+
+.wedding-swatch.red {
+    background: linear-gradient(
+        135deg, #a91f30, #d94c55, #ffffff
+    );
+}
+
+.wedding-swatch.burgundy {
+    background: linear-gradient(
+        135deg, #701d30, #bd8051, #ffffff
+    );
+}
+
+/* Wedding arrangement preview */
+
+#wedding-arrangement {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Wedding selection buttons */
+
+.palette-option[data-arch] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}

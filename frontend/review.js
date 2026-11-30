@@ -134,6 +134,8 @@ if (isPackageBooking && selectedPackage) {
 
     else if (selectedPackage.eventType === "Wedding") {
 
+        document.getElementById("review-number-section").hidden = true;
+
         editDesignButton.href = "wedding-packages.html";
 
     }

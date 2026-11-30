@@ -236,10 +236,11 @@ nav a.active{
     margin: 10px 0 30px;
 }
 /* =========================
-   BIRTHDAY EVENT CARD
+   PHOTOGRAPHIC EVENT CARDS
 ========================= */
 
-.event-card.birthday-event-card {
+.event-card.birthday-event-card,
+.event-card.wedding-event-card {
     position: relative;
 
     flex: 0 0 310px;
@@ -253,8 +254,11 @@ nav a.active{
     box-sizing: border-box;
 }
 
-/* Birthday photograph */
-.birthday-event-card img {
+
+/* Event photographs */
+
+.birthday-event-card img,
+.wedding-event-card img {
     display: block;
     width: 100%;
     height: 100%;
@@ -263,8 +267,11 @@ nav a.active{
     object-position: center;
 }
 
+
 /* Text overlay */
-.birthday-event-card .birthday-card-content {
+
+.birthday-event-card .birthday-card-content,
+.wedding-event-card .wedding-card-content {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -278,12 +285,20 @@ nav a.active{
     );
 }
 
-.birthday-event-card .birthday-card-content h2 {
+
+/* Card titles */
+
+.birthday-event-card .birthday-card-content h2,
+.wedding-event-card .wedding-card-content h2 {
     color: #c6a15b;
     margin-bottom: 10px;
 }
 
-.birthday-event-card .birthday-card-content p {
+
+/* Card descriptions */
+
+.birthday-event-card .birthday-card-content p,
+.wedding-event-card .wedding-card-content p {
     color: white;
     margin: 0;
 }

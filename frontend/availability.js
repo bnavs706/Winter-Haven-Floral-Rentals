@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // =========================
@@ -19,7 +18,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // DETERMINE BOOKING FLOW
     // =========================
 
-    // Read the flow parameter from the URL
     const urlParams = new URLSearchParams(window.location.search);
 
     const bookingFlow = urlParams.get("flow");
@@ -33,7 +31,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const today = new Date();
 
-    // Remove the time so we only compare dates
     today.setHours(0, 0, 0, 0);
 
 
@@ -45,7 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         initialView: "dayGridMonth",
 
-        // Automatically open the current month
         initialDate: new Date(),
 
         headerToolbar: false,
@@ -65,7 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             cellDate.setHours(0, 0, 0, 0);
 
-            // Disable dates before today
             if (cellDate < today) {
 
                 info.el.classList.add("unavailable-date");
@@ -82,18 +77,21 @@ document.addEventListener("DOMContentLoaded", function () {
         dateClick: function (info) {
 
             // Don't allow dates outside the displayed month
+
             if (info.dayEl.classList.contains("fc-day-other")) {
                 return;
             }
 
 
             // Don't allow past dates
+
             if (info.dayEl.classList.contains("unavailable-date")) {
                 return;
             }
 
 
             // Remove the previous selection
+
             if (selectedDayElement !== null) {
 
                 selectedDayElement.classList.remove("selected-date");
@@ -102,20 +100,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             // Save the selected date
+
             selectedDate = info.dateStr;
 
             selectedDayElement = info.dayEl;
 
 
-            // Save the date for the Review page
+            // Save date for the booking pages
+
             localStorage.setItem("selectedDate", selectedDate);
 
 
             // Highlight the selected date
+
             selectedDayElement.classList.add("selected-date");
 
 
             // Format the selected date
+
             const date = new Date(info.dateStr + "T00:00:00");
 
             const formattedDate = date.toLocaleDateString("en-US", {
@@ -125,11 +127,13 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
 
-            // Display the selected date underneath the calendar
+            // Display the selected date
+
             selectedDateText.textContent = formattedDate + " selected";
 
 
             // Enable the Continue button
+
             continueButton.classList.remove("disabled");
 
 
@@ -158,11 +162,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     continueButton.addEventListener("click", function (event) {
 
-        // Stop the original link from navigating automatically
         event.preventDefault();
 
 
         // Make sure a date was selected
+
         if (selectedDate === null) {
 
             alert("Please select an event date first.");
@@ -173,13 +177,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         // Birthday Party booking flow
+
         if (bookingFlow === "birthday") {
 
             window.location.href = "birthday-packages.html";
 
         }
 
+
+        // Wedding booking flow
+
+        else if (bookingFlow === "wedding") {
+
+            window.location.href = "wedding-packages.html";
+
+        }
+
+
+        // Bridal Shower booking flow
+
+        else if (bookingFlow === "bridal") {
+
+            window.location.href = "bridal-packages.html";
+
+        }
+
+
         // Original Arch Creator booking flow
+
         else {
 
             window.location.href = "arch.html";
