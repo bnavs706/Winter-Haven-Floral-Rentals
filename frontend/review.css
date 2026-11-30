@@ -1,46 +1,24 @@
+
 /* ========================================
    REVIEW YOUR DESIGN
    ======================================== */
 
 .review-page {
     min-height: 100vh;
-    padding: 50px 20px 80px;
+    padding: 60px 20px 80px;
     background-color: #f3efe7;
     color: #111111;
 }
 
 
-/* Heading */
+/* ========================================
+   REVIEW CONTAINER
+   ======================================== */
 
-.review-heading {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.review-heading > p:first-child {
-    color: #c6a15b;
-    letter-spacing: 4px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.review-heading h1 {
-    font-size: 52px;
-    font-weight: normal;
-    margin: 10px 0;
-}
-
-.review-heading p:last-child {
-    color: #555555;
-    font-size: 18px;
-}
-
-
-/* Review card */
-
-.review-card {
-    max-width: 650px;
+.review-container {
+    max-width: 800px;
     margin: 0 auto;
+    padding: 45px;
 
     background-color: #111111;
     color: #f5f0e8;
@@ -48,80 +26,258 @@
     border: 1px solid #c6a15b;
     border-radius: 12px;
 
-    padding: 40px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
 }
 
-.review-card h2 {
-    color: #c6a15b;
-    font-size: 28px;
+
+/* ========================================
+   PAGE HEADING
+   ======================================== */
+
+.review-container > h1 {
+    text-align: center;
+    font-size: 44px;
     font-weight: normal;
+    color: #c6a15b;
+    margin: 0 0 15px;
+}
 
-    margin-top: 0;
-    margin-bottom: 30px;
+.review-container > p {
+    text-align: center;
+    color: #cfc8bd;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 35px;
 }
 
 
-/* Individual selections */
+/* ========================================
+   REVIEW SECTIONS
+   ======================================== */
 
-.review-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 20px 0;
-
+.review-section {
+    padding: 22px 0;
     border-bottom: 1px solid #333333;
 }
 
-.review-label {
+.review-section h2 {
     color: #c6a15b;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
+    font-size: 21px;
+    font-weight: normal;
+    margin: 0 0 10px;
 }
 
-.review-item span:last-child {
-    font-family: Arial, sans-serif;
+.review-section p {
     color: #f5f0e8;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 
-/* Buttons */
+/* ========================================
+   DYNAMIC REVIEW VISIBILITY
+   ======================================== */
 
-.review-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
+.review-container [hidden] {
+    display: none !important;
+}
 
+
+/* ========================================
+   EASEL PICTURE
+   ======================================== */
+
+#review-easel-picture {
+    display: block;
+    margin-top: 15px;
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+
+    border: 1px solid #c6a15b;
+    border-radius: 6px;
+}
+
+
+/* ========================================
+   EDIT DESIGN BUTTON
+   ======================================== */
+
+.edit-design-button {
+    display: inline-block;
+    padding: 12px 25px;
+
+    border: 1px solid #c6a15b;
+    border-radius: 5px;
+
+    color: #c6a15b;
+    background-color: transparent;
+
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.edit-design-button:hover {
+    background-color: #c6a15b;
+    color: #111111;
+}
+
+
+/* ========================================
+   BOOKING FORM
+   ======================================== */
+
+.booking-form-section {
     margin-top: 35px;
 }
 
-.review-actions .button {
-    flex: 1;
-    text-align: center;
-    margin-right: 0;
+.booking-form-section h2 {
+    color: #c6a15b;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 15px;
 }
 
-.review-actions button {
+.booking-form-section > p {
+    color: #cfc8bd;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   BOOKING FORM FIELDS
+   ======================================== */
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.booking-field label {
+    color: #c6a15b;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.booking-field input,
+.booking-field select {
+    width: 100%;
+    padding: 13px 15px;
+
+    box-sizing: border-box;
+
+    background-color: #1d1d1d;
+    color: #f5f0e8;
+
+    border: 1px solid #555555;
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+
+    transition: border-color 0.2s ease;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+    outline: none;
+    border-color: #c6a15b;
+}
+
+.booking-field select:disabled {
+    background-color: #292929;
+    color: #c6a15b;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   BOOKING STATUS MESSAGE
+   ======================================== */
+
+#booking-message {
+    color: #e6b878;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#booking-message:empty {
+    display: none;
+}
+
+
+/* ========================================
+   SUBMIT BOOKING BUTTON
+   ======================================== */
+
+#confirm-design {
+    width: 100%;
+    padding: 16px 20px;
+    margin-top: 15px;
+
+    background-color: #c6a15b;
+    color: #111111;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
     cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#confirm-design:hover {
+    background-color: #dfbc78;
+}
+
+#confirm-design:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 
-/* Mobile */
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
 
 @media (max-width: 700px) {
 
-    .review-heading h1 {
-        font-size: 40px;
+    .review-page {
+        padding: 35px 15px 50px;
     }
 
-    .review-card {
+    .review-container {
         padding: 25px;
     }
 
-    .review-actions {
-        flex-direction: column;
+    .review-container > h1 {
+        font-size: 34px;
+    }
+
+    .review-section h2 {
+        font-size: 19px;
+    }
+
+    .booking-form-section h2 {
+        font-size: 24px;
     }
 
 }
