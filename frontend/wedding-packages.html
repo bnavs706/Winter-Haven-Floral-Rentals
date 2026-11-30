@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Packages | Haven Floral Rentals</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="birthday-packages.css">
+    <link rel="stylesheet" href="wedding-packages.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/logo.png" alt="Haven Floral Rentals">
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="event.html" class="active">Event</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="my-bookings.html">My Bookings</a>
+    </nav>
+</header>
+
+<main class="birthday-page">
+
+    <section class="birthday-intro">
+        <p class="birthday-label">HAVEN FLORAL RENTALS</p>
+
+        <h1>Wedding Packages</h1>
+
+        <p class="birthday-description">
+            Discover the perfect floral arrangement for your special day.
+        </p>
+    </section>
+
+    <section class="birthday-package">
+
+        <!-- LIVE PREVIEW -->
+
+        <div class="package-preview">
+
+            <div class="birthday-preview-stage">
+
+                <img
+                    src="images/wedding_arches/blue.png"
+                    alt="Wedding floral arrangement"
+                    class="birthday-arrangement-layer"
+                    id="wedding-arrangement"
+                >
+
+            </div>
+
+            <!-- PERSONALIZED EASEL -->
+
+            <div class="easel-preview">
+
+                <h3>Personalized Easel Preview</h3>
+
+                <div class="easel-preview-stage">
+
+                    <div class="easel-container">
+
+                        <img
+                            src="images/easel-blank.png"
+                            alt="Personalized easel"
+                            class="easel-image"
+                        >
+
+                        <div
+                            class="easel-text-overlay"
+                            id="easel-live-text"
+                        >
+                            Welcome to our wedding!
+                        </div>
+
+                        <img
+                            id="easel-photo-preview"
+                            class="easel-photo-overlay"
+                            alt="Customer uploaded design"
+                            hidden
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PACKAGE DETAILS -->
+
+        <div class="package-details">
+
+            <p class="package-label">
+                SIGNATURE WEDDING COLLECTION
+            </p>
+
+            <h2 id="wedding-package-name">
+                Royal Blue
+            </h2>
+
+            <div class="gold-divider"></div>
+
+            <p
+                class="package-description"
+                id="wedding-package-description"
+            >
+                Elegant blue and ivory flowers with crossed
+                draping, hanging lights and decorative lanterns.
+            </p>
+
+            <div class="package-features">
+
+                <h3>Package Includes</h3>
+
+                <ul>
+                    <li>Complete premade floral arch</li>
+                    <li>Coordinating floral lattern accessories</li>
+                    <li>Decorative lighting</li>
+                    <li>Personalized welcome easel</li>
+                    <li>Setup and breakdown</li>
+                </ul>
+
+            </div>
+
+            <div class="package-customization">
+
+                <h3>Choose Your Wedding Package</h3>
+
+                <div class="customization-grid">
+
+                    <!-- ARCH SELECTION -->
+
+                    <div class="customization-column">
+
+                        <h4>Wedding Arrangements</h4>
+
+                        <div class="palette-options">
+
+                            <button type="button"
+                                class="palette-option selected"
+                                data-arch="blue">
+
+                                <span class="wedding-swatch blue"></span>
+                                <span>Royal Blue</span>
+
+                            </button>
+
+                            <button type="button"
+                                class="palette-option"
+                                data-arch="gold">
+
+                                <span class="wedding-swatch gold"></span>
+                                <span>Golden Sunshine</span>
+
+                            </button>
+
+                            <button type="button"
+                                class="palette-option"
+                                data-arch="pink">
+
+                                <span class="wedding-swatch pink"></span>
+                                <span>Blushing Romance</span>
+
+                            </button>
+
+                            <button type="button"
+                                class="palette-option"
+                                data-arch="purple">
+
+                                <span class="wedding-swatch purple"></span>
+                                <span>Royal Lavender</span>
+
+                            </button>
+
+                            <button type="button"
+                                class="palette-option"
+                                data-arch="red">
+
+                                <span class="wedding-swatch red"></span>
+                                <span>Eternal Romance</span>
+
+                            </button>
+
+                            <button type="button"
+                                class="palette-option"
+                                data-arch="red-tshaped-drape">
+
+                                <span class="wedding-swatch burgundy"></span>
+                                <span>Autumn Elegance</span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EASEL CUSTOMIZATION -->
+
+                    <div class="customization-column">
+
+                        <h4>
+                            <label for="easel-message">
+                                Easel Message
+                            </label>
+                        </h4>
+
+                        <input
+                            type="text"
+                            id="easel-message"
+                            class="easel-message-input"
+                            placeholder="Welcome to our wedding!"
+                            maxlength="40"
+                        >
+
+                        <p class="customization-hint">
+                            Personalize your wedding welcome sign.
+                        </p>
+
+                        <h4>Upload a Custom Picture</h4>
+
+                        <div
+                            class="easel-upload-area"
+                            id="easel-upload-area"
+                        >
+                            <span class="upload-icon">↑</span>
+
+                            <p>Click or drag & drop an image here</p>
+
+                            <small>PNG or JPG (Max 10 MB)</small>
+                        </div>
+
+                        <input
+                            type="file"
+                            id="easel-photo-input"
+                            accept="image/png, image/jpeg"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            id="remove-easel-photo"
+                            class="remove-easel-photo"
+                            hidden
+                        >
+                            Remove Picture
+                        </button>
+
+                        <h4>Event Date</h4>
+
+                        <div class="event-date-display">
+                            <span id="wedding-selected-date">
+                                Date selected during booking
+                            </span>
+                            <span>▦</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="birthday-review-button"
+                    id="wedding-review-button"
+                >
+                    CONTINUE TO REVIEW <span>→</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="wedding-packages.js"></script>
+
+</body>
+</html>
