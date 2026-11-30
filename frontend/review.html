@@ -15,7 +15,8 @@
 
 <body>
 
-    <!-- SAME HEADER AS HOMEPAGE -->
+    <!-- NAVIGATION -->
+
     <header>
         <div class="logo">
             <img src="images/logo.png"
@@ -39,12 +40,14 @@
             <h1>Review Your Design</h1>
 
             <p>
-                Please review your floral arrangement
-                and event details before submitting
-                your booking request.
+                Please review your design and event details
+                before submitting your booking request.
             </p>
 
-            <!-- EVENT DATE -->
+            <!-- =========================
+                 EVENT DATE
+            ========================= -->
+
             <div class="review-section">
 
                 <h2>Your Event Date</h2>
@@ -55,50 +58,142 @@
 
             </div>
 
-            <!-- FLORAL DESIGN -->
-            <div class="review-section">
+            <!-- =========================
+                 CUSTOM ARCH DETAILS
+            ========================= -->
 
-                <h2>Your Floral Design</h2>
+            <div id="arch-review-details">
 
-                <p id="review-floral">
-                    No floral design selected
-                </p>
+                <!-- FLORAL DESIGN -->
+
+                <div class="review-section">
+
+                    <h2>Your Floral Design</h2>
+
+                    <p id="review-floral">
+                        No floral design selected
+                    </p>
+
+                </div>
+
+                <!-- DRAPING -->
+
+                <div class="review-section">
+
+                    <h2>Draping</h2>
+
+                    <p id="review-draping">
+                        None
+                    </p>
+
+                </div>
+
+                <!-- LIGHTING -->
+
+                <div class="review-section">
+
+                    <h2>Lighting</h2>
+
+                    <p id="review-lighting">
+                        None
+                    </p>
+
+                </div>
 
             </div>
 
-            <!-- DRAPING -->
-            <div class="review-section">
+            <!-- =========================
+                 PREMADE PACKAGE DETAILS
+            ========================= -->
 
-                <h2>Draping</h2>
+            <div id="package-review-details" hidden>
 
-                <p id="review-draping">
-                    None
-                </p>
+                <!-- PACKAGE NAME -->
+
+                <div class="review-section">
+
+                    <h2>Your Selected Package</h2>
+
+                    <p id="review-package-name">
+                        No package selected
+                    </p>
+
+                </div>
+
+                <!-- COLOR PALETTE -->
+
+                <div class="review-section">
+
+                    <h2>Color Palette</h2>
+
+                    <p id="review-palette">
+                        None
+                    </p>
+
+                </div>
+
+                <!-- BIRTHDAY NUMBER BALLOONS -->
+
+                <div class="review-section"
+                     id="review-number-section"
+                     hidden>
+
+                    <h2>Birthday Number Balloons</h2>
+
+                    <p id="review-birthday-number">
+                        None
+                    </p>
+
+                </div>
+
+                <!-- EASEL MESSAGE -->
+
+                <div class="review-section">
+
+                    <h2>Personalized Easel Message</h2>
+
+                    <p id="review-easel-message">
+                        None
+                    </p>
+
+                </div>
+
+                <!-- CUSTOM EASEL PICTURE -->
+
+                <div class="review-section"
+                     id="review-picture-section"
+                     hidden>
+
+                    <h2>Custom Easel Picture</h2>
+
+                    <img id="review-easel-picture"
+                         alt="Your custom easel picture"
+                         style="max-width: 250px;
+                                width: 100%;
+                                height: auto;">
+
+                </div>
 
             </div>
 
-            <!-- LIGHTING -->
-            <div class="review-section">
+            <!-- =========================
+                 EDIT DESIGN
+            ========================= -->
 
-                <h2>Lighting</h2>
-
-                <p id="review-lighting">
-                    None
-                </p>
-
-            </div>
-
-            <!-- EDIT DESIGN -->
             <div class="review-section">
 
                 <a href="arch.html"
-                   class="edit-design-button">
+                   class="edit-design-button"
+                   id="edit-design-button">
                     Edit Design
                 </a>
 
             </div>
 
-            <!-- BOOKING FORM -->
+            <!-- =========================
+                 BOOKING FORM
+            ========================= -->
+
             <section class="booking-form-section">
 
                 <h2>Complete Your Booking Request</h2>
@@ -110,6 +205,7 @@
                 </p>
 
                 <!-- FULL NAME -->
+
                 <div class="booking-field">
 
                     <label for="booking-name">
@@ -126,6 +222,7 @@
                 </div>
 
                 <!-- EMAIL -->
+
                 <div class="booking-field">
 
                     <label for="booking-email">
@@ -142,6 +239,7 @@
                 </div>
 
                 <!-- PHONE -->
+
                 <div class="booking-field">
 
                     <label for="booking-phone">
@@ -157,6 +255,7 @@
                 </div>
 
                 <!-- EVENT TYPE -->
+
                 <div class="booking-field">
 
                     <label for="booking-event-type">
@@ -167,6 +266,7 @@
                         id="booking-event-type"
                         required
                     >
+
                         <option value="">
                             Select Event Type
                         </option>
@@ -182,13 +282,17 @@
                         <option value="Bridal Shower">
                             Bridal Shower
                         </option>
+
                     </select>
 
                 </div>
 
+                <!-- BOOKING STATUS MESSAGE -->
+
                 <p id="booking-message" role="status"></p>
 
                 <!-- SUBMIT BUTTON -->
+
                 <button
                     type="button"
                     id="confirm-design">
@@ -204,4 +308,5 @@
     <script src="review.js"></script>
 
 </body>
+
 </html>

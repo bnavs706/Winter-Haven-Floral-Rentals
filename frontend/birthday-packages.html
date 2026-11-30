@@ -33,7 +33,6 @@
         </nav>
     </header>
 
-
     <main class="birthday-page">
 
         <!-- =========================
@@ -53,7 +52,6 @@
 
         </section>
 
-
         <section class="birthday-package">
 
             <!-- =========================
@@ -63,9 +61,9 @@
             <div class="package-preview">
 
                 <!-- Balloon and Flower Preview -->
+
                 <div class="birthday-preview-stage">
 
-                    <!-- Arrangement Layer -->
                     <img
                         src="images/birthday-purple-arrangement.png"
                         alt="Balloon and floral arrangement"
@@ -74,26 +72,56 @@
                     >
 
                     <!-- Number Balloon Layer -->
+
                     <div id="birthday-number-layer"></div>
 
                 </div>
 
+                <!-- =========================
+                     EASEL PREVIEW
+                ========================= -->
 
-                <!-- Easel Preview -->
                 <div class="easel-preview">
 
                     <h3>Personalized Easel Preview</h3>
 
                     <div class="easel-preview-stage">
 
-                        <p>Your personalized easel will appear here.</p>
+                        <div class="easel-container">
+
+                            <!-- Blank Easel Image -->
+
+                            <img
+                                src="images/easel-blank.png"
+                                alt="Personalized easel"
+                                class="easel-image"
+                            >
+
+                            <!-- Live Text Overlay -->
+
+                            <div
+                                class="easel-text-overlay"
+                                id="easel-live-text"
+                            >
+                                Happy Birthday!
+                            </div>
+
+                            <!-- Customer Picture Overlay -->
+
+                            <img
+                                id="easel-photo-preview"
+                                class="easel-photo-overlay"
+                                alt="Customer uploaded design"
+                                hidden
+                            >
+
+                        </div>
 
                     </div>
 
                 </div>
 
             </div>
-
 
             <!-- =========================
                  RIGHT SIDE: PACKAGE DETAILS
@@ -121,8 +149,8 @@
                     customized easel.
                 </p>
 
-
                 <!-- Package Includes -->
+
                 <div class="package-features">
 
                     <h3>Package Includes</h3>
@@ -137,7 +165,6 @@
 
                 </div>
 
-
                 <!-- =========================
                      CUSTOMIZATION PANEL
                 ========================= -->
@@ -148,8 +175,10 @@
 
                     <div class="customization-grid">
 
+                        <!-- =========================
+                             LEFT: PALETTES AND NUMBERS
+                        ========================= -->
 
-                        <!-- LEFT: PALETTES AND NUMBERS -->
                         <div class="customization-column">
 
                             <h4>Balloon & Flower Color Palette</h4>
@@ -157,6 +186,7 @@
                             <div class="palette-options">
 
                                 <!-- Purple Palette -->
+
                                 <button
                                     type="button"
                                     class="palette-option selected"
@@ -173,8 +203,8 @@
 
                                 </button>
 
-
                                 <!-- Pink Palette -->
+
                                 <button
                                     type="button"
                                     class="palette-option"
@@ -191,8 +221,8 @@
 
                                 </button>
 
-
                                 <!-- Blue Palette -->
+
                                 <button
                                     type="button"
                                     class="palette-option"
@@ -209,8 +239,8 @@
 
                                 </button>
 
-
                                 <!-- Green Palette -->
+
                                 <button
                                     type="button"
                                     class="palette-option"
@@ -229,8 +259,8 @@
 
                             </div>
 
-
                             <!-- Birthday Number Input -->
+
                             <h4>
                                 <label for="birthday-number">
                                     Birthday Number Balloons (Optional)
@@ -248,9 +278,13 @@
 
                         </div>
 
+                        <!-- =========================
+                             RIGHT: EASEL AND DATE
+                        ========================= -->
 
-                        <!-- RIGHT: EASEL AND DATE -->
                         <div class="customization-column">
+
+                            <!-- Easel Message -->
 
                             <h4>
                                 <label for="easel-message">
@@ -270,22 +304,47 @@
                                 Personalize your easel with a message.
                             </p>
 
+                            <!-- =========================
+                                 CUSTOM PICTURE UPLOAD
+                            ========================= -->
 
-                            <!-- Custom Picture Upload -->
                             <h4>Or Upload a Custom Picture</h4>
 
-                            <div class="easel-upload-area">
+                            <div
+                                class="easel-upload-area"
+                                id="easel-upload-area"
+                            >
 
                                 <span class="upload-icon">↑</span>
 
-                                <p>Drag & drop an image here</p>
+                                <p>Click or drag & drop an image here</p>
 
                                 <small>PNG or JPG (Max 10 MB)</small>
 
                             </div>
 
+                            <!-- Hidden File Input -->
+
+                            <input
+                                type="file"
+                                id="easel-photo-input"
+                                accept="image/png, image/jpeg"
+                                hidden
+                            >
+
+                            <!-- Remove Picture Button -->
+
+                            <button
+                                type="button"
+                                id="remove-easel-photo"
+                                class="remove-easel-photo"
+                                hidden
+                            >
+                                Remove Picture
+                            </button>
 
                             <!-- Selected Event Date -->
+
                             <h4>Event Date</h4>
 
                             <div class="event-date-display">
@@ -302,8 +361,8 @@
 
                     </div>
 
-
                     <!-- Continue Button -->
+
                     <button
                         type="button"
                         class="birthday-review-button"
@@ -321,9 +380,10 @@
 
     </main>
 
-
     <!-- Birthday Package JavaScript -->
+
     <script src="birthday-packages.js"></script>
 
 </body>
+
 </html>

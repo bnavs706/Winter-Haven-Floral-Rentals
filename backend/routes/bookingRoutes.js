@@ -10,16 +10,22 @@ console.log("DATABASE FILE:", require('node:path').join(
     require('node:path').dirname(require.resolve('../database/db')),
     'bookings.db'
 ));
+
 console.log(
     "BOOKING API DATABASE COLUMNS:",
     db.prepare("PRAGMA table_info(bookings)")
-      .all()
-      .map(column => column.name)
+        .all()
+        .map(column => column.name)
 );
-const { sendBookingEmail } = require('../services/bookingEmailService');
 
-// POST /api/bookings
-// Creates a new customer booking request
+const { sendBookingEmail } =
+    require('../services/bookingEmailService');
+
+
+// =========================
+// CREATE BOOKING REQUEST
+// =========================
+
 router.post('/', async (req, res) => {
 
     const {
@@ -30,10 +36,17 @@ router.post('/', async (req, res) => {
         eventDate,
         packageName,
         draping,
-        lighting
+        lighting,
+        palette,
+        birthdayNumber,
+        easelMessage
     } = req.body || {};
 
-    // Validate required booking information
+
+    // =========================
+    // VALIDATE BOOKING
+    // =========================
+
     if (
         typeof name !== 'string' || !name.trim() ||
         typeof email !== 'string' ||
@@ -45,18 +58,62 @@ router.post('/', async (req, res) => {
         new Date(eventDate + 'T00:00:00Z')
             .toISOString().slice(0, 10) !== eventDate
     ) {
+
         return res.status(400).json({
             message: 'Please provide valid booking information.'
         });
+
     }
 
-    // Normalize customer information
+
+    // Validate birthday number
+
+    if (
+        birthdayNumber != null &&
+        (
+            typeof birthdayNumber !== 'string' ||
+            !/^\d{0,3}$/.test(birthdayNumber)
+        )
+    ) {
+
+        return res.status(400).json({
+            message: 'Please provide a valid birthday number.'
+        });
+
+    }
+
+
+    // Validate easel message
+
+    if (
+        easelMessage != null &&
+        (
+            typeof easelMessage !== 'string' ||
+            easelMessage.length > 80
+        )
+    ) {
+
+        return res.status(400).json({
+            message: 'Invalid easel message.'
+        });
+
+    }
+
+
+    // =========================
+    // NORMALIZE CUSTOMER DATA
+    // =========================
+
     const cleanName = name.trim();
+
     const cleanEmail = email.trim().toLowerCase();
+
     const cleanEventType = eventType.trim();
 
     const cleanPhone =
-        typeof phone === 'string' ? phone.trim() : null;
+        typeof phone === 'string'
+            ? phone.trim()
+            : null;
 
     const cleanPackage =
         typeof packageName === 'string'
@@ -73,9 +130,33 @@ router.post('/', async (req, res) => {
             ? lighting.trim()
             : null;
 
+
+    // =========================
+    // NORMALIZE PACKAGE DATA
+    // =========================
+
+    const cleanPalette =
+        typeof palette === 'string'
+            ? palette.trim()
+            : null;
+
+    const cleanBirthdayNumber =
+        typeof birthdayNumber === 'string'
+            ? birthdayNumber.trim() || null
+            : null;
+
+    const cleanEaselMessage =
+        typeof easelMessage === 'string'
+            ? easelMessage.trim() || null
+            : null;
+
+
     try {
 
-        // Save booking into SQLite
+        // =========================
+        // SAVE BOOKING INTO SQLITE
+        // =========================
+
         const statement = db.prepare(`
             INSERT INTO bookings (
                 name,
@@ -85,9 +166,12 @@ router.post('/', async (req, res) => {
                 event_date,
                 package_name,
                 draping,
-                lighting
+                lighting,
+                palette,
+                birthday_number,
+                easel_message
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
 
         const result = statement.run(
@@ -98,15 +182,23 @@ router.post('/', async (req, res) => {
             eventDate,
             cleanPackage,
             cleanDraping,
-            cleanLighting
+            cleanLighting,
+            cleanPalette,
+            cleanBirthdayNumber,
+            cleanEaselMessage
         );
 
         const bookingId = Number(result.lastInsertRowid);
 
-        // Send booking confirmation email
+
+        // =========================
+        // SEND BOOKING EMAIL
+        // =========================
+
         let emailSent = false;
 
         try {
+
             await sendBookingEmail({
                 id: bookingId,
                 name: cleanName,
@@ -115,19 +207,28 @@ router.post('/', async (req, res) => {
                 eventDate: eventDate,
                 packageName: cleanPackage,
                 draping: cleanDraping,
-                lighting: cleanLighting
+                lighting: cleanLighting,
+                palette: cleanPalette,
+                birthdayNumber: cleanBirthdayNumber,
+                easelMessage: cleanEaselMessage
             });
 
             emailSent = true;
 
         } catch (emailError) {
+
             console.error(
                 'Booking confirmation email failed:',
                 emailError
             );
+
         }
 
-        // Booking saved successfully
+
+        // =========================
+        // BOOKING SUCCESS
+        // =========================
+
         return res.status(201).json({
             message: 'Booking request saved successfully!',
             bookingId: bookingId,
@@ -135,25 +236,40 @@ router.post('/', async (req, res) => {
             emailSent: emailSent
         });
 
+
     } catch (error) {
 
-        // Handle duplicate booking requests
+        // =========================
+        // PREVENT DUPLICATE BOOKINGS
+        // =========================
+
         if (
             error.code === 'ERR_SQLITE_ERROR' &&
             /UNIQUE constraint failed/i.test(error.message)
         ) {
+
             return res.status(409).json({
                 message: 'You already have a booking request for this date. Please wait for a response before requesting another booking.'
             });
+
         }
 
-        // Handle unexpected database errors
-        console.error('Booking database error:', error);
+
+        // =========================
+        // HANDLE DATABASE ERRORS
+        // =========================
+
+        console.error(
+            'Booking database error:',
+            error
+        );
 
         return res.status(500).json({
             message: 'Unable to save booking request. Please try again later.'
         });
+
     }
+
 });
 
 module.exports = router;

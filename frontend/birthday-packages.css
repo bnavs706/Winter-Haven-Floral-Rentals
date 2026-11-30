@@ -476,8 +476,110 @@
 
     object-fit: contain;
 }
+/* Personalized Easel */
 
+.easel-container {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
 
+.easel-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.easel-text-overlay {
+    position: absolute;
+    top: 9%;
+    left: 27%;
+    width: 46%;
+    height: 45%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 10px;
+
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #33291f;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+/* Easel Picture Customization */
+
+.easel-photo-overlay {
+    position: absolute;
+    top: 9%;
+    left: 27%;
+    width: 46%;
+    height: 45%;
+
+    object-fit: contain;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.easel-upload-area {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.easel-upload-area:hover,
+.easel-upload-area.dragging {
+    background: #eadbc5;
+}
+
+.remove-easel-photo {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid #b68d50;
+    border-radius: 5px;
+    color: #76542c;
+    cursor: pointer;
+}
+
+.remove-easel-photo:hover {
+    background: #eadbc5;
+}
+
+.easel-container [hidden],
+.remove-easel-photo[hidden] {
+    display: none;
+}
+/* Text layered over uploaded picture */
+
+.easel-container .easel-photo-overlay {
+    top: 9%;
+    left: 27%;
+    width: 46%;
+    height: 45%;
+    object-fit: contain;
+    z-index: 6;
+}
+
+.easel-container .easel-text-overlay.with-photo {
+    top: 12%;
+    left: 27%;
+    width: 46%;
+    height: 15%;
+
+    font-size: 18px;
+    color: white;
+    text-shadow: 1px 1px 4px black;
+
+    z-index: 7;
+}
 /* =====================================
    RESPONSIVE LAYOUT
 ===================================== */

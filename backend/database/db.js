@@ -42,35 +42,36 @@ db.exec(`
 // ADD CUSTOMIZATION COLUMNS
 // =========================
 
-// Get existing column information
 const columns = db.prepare(
     "PRAGMA table_info(bookings)"
 ).all();
 
-// Create a list of column names
 const columnNames = columns.map(column => column.name);
 
-// Add draping column if missing
-if (!columnNames.includes("draping")) {
+const customizationColumns = [
+    "draping",
+    "lighting",
+    "palette",
+    "birthday_number",
+    "easel_message"
+];
 
-    db.exec(`
-        ALTER TABLE bookings
-        ADD COLUMN draping TEXT;
-    `);
+customizationColumns.forEach(function (column) {
 
-    console.log("Added draping column to bookings table.");
-}
+    if (!columnNames.includes(column)) {
 
-// Add lighting column if missing
-if (!columnNames.includes("lighting")) {
+        db.exec(`
+            ALTER TABLE bookings
+            ADD COLUMN ${column} TEXT;
+        `);
 
-    db.exec(`
-        ALTER TABLE bookings
-        ADD COLUMN lighting TEXT;
-    `);
+        console.log(
+            `Added ${column} column to bookings table.`
+        );
 
-    console.log("Added lighting column to bookings table.");
-}
+    }
+
+});
 
 // =========================
 // EXPORT DATABASE CONNECTION

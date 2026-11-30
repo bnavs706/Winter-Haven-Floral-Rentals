@@ -2,11 +2,25 @@
 console.log("Review page JavaScript is working!");
 
 // =========================
+// DETECT BOOKING FLOW
+// =========================
+
+const params = new URLSearchParams(window.location.search);
+
+const isPackageBooking = params.get("flow") === "package";
+
+const selectedPackage = JSON.parse(
+    localStorage.getItem("selectedPackage") || "null"
+);
+
+
+// =========================
 // GET SAVED SELECTIONS
 // =========================
 
-const selectedDate =
-    localStorage.getItem("selectedDate");
+const selectedDate = isPackageBooking
+    ? selectedPackage?.eventDate
+    : localStorage.getItem("selectedDate");
 
 const selectedFloralDesign =
     localStorage.getItem("selectedFloralDesign");
@@ -16,6 +30,29 @@ const selectedDraping =
 
 const selectedLighting =
     localStorage.getItem("selectedLighting");
+
+
+// =========================
+// GET PAGE ELEMENTS
+// =========================
+
+const archDetails =
+    document.getElementById("arch-review-details");
+
+const packageDetails =
+    document.getElementById("package-review-details");
+
+const editDesignButton =
+    document.getElementById("edit-design-button");
+
+const eventTypeInput =
+    document.getElementById("booking-event-type");
+
+const confirmButton =
+    document.getElementById("confirm-design");
+
+const bookingMessage =
+    document.getElementById("booking-message");
 
 
 // =========================
@@ -39,6 +76,7 @@ function formatEventDate(dateString) {
         day: "numeric",
         year: "numeric"
     });
+
 }
 
 
@@ -51,28 +89,109 @@ document.getElementById("review-date").textContent =
 
 
 // =========================
-// DISPLAY DESIGN SELECTIONS
+// DISPLAY PREMADE PACKAGE
 // =========================
 
-document.getElementById("review-floral").textContent =
-    selectedFloralDesign || "Golden Garden";
+if (isPackageBooking && selectedPackage) {
 
-document.getElementById("review-draping").textContent =
-    selectedDraping || "None";
+    archDetails.hidden = true;
 
-document.getElementById("review-lighting").textContent =
-    selectedLighting || "None";
+    packageDetails.hidden = false;
+
+    document.getElementById("review-package-name").textContent =
+        selectedPackage.packageName;
+
+    document.getElementById("review-palette").textContent =
+        selectedPackage.palette || "None";
+
+    document.getElementById("review-easel-message").textContent =
+        selectedPackage.easelMessage || "None";
+
+
+    // Automatically select the event type
+
+    eventTypeInput.value = selectedPackage.eventType;
+
+    eventTypeInput.disabled = true;
+
+
+    // Birthday package
+
+    if (selectedPackage.eventType === "Birthday") {
+
+        document.getElementById("review-number-section").hidden =
+            false;
+
+        document.getElementById("review-birthday-number").textContent =
+            selectedPackage.birthdayNumber || "None";
+
+        editDesignButton.href = "birthday-packages.html";
+
+    }
+
+
+    // Wedding package
+
+    else if (selectedPackage.eventType === "Wedding") {
+
+        editDesignButton.href = "wedding-packages.html";
+
+    }
+
+
+    // Bridal Shower package
+
+    else if (selectedPackage.eventType === "Bridal Shower") {
+
+        editDesignButton.href = "bridal-packages.html";
+
+    }
+
+}
 
 
 // =========================
-// GET BOOKING FORM ELEMENTS
+// DISPLAY CUSTOM ARCH
 // =========================
 
-const confirmButton =
-    document.getElementById("confirm-design");
+else if (!isPackageBooking) {
 
-const bookingMessage =
-    document.getElementById("booking-message");
+    archDetails.hidden = false;
+
+    packageDetails.hidden = true;
+
+    document.getElementById("review-floral").textContent =
+        selectedFloralDesign || "Golden Garden";
+
+    document.getElementById("review-draping").textContent =
+        selectedDraping || "None";
+
+    document.getElementById("review-lighting").textContent =
+        selectedLighting || "None";
+
+    editDesignButton.href = "arch.html";
+
+}
+
+
+// =========================
+// HANDLE MISSING PACKAGE
+// =========================
+
+else {
+
+    archDetails.hidden = true;
+
+    packageDetails.hidden = true;
+
+    bookingMessage.textContent =
+        "No package was selected. Please return to the Event page.";
+
+    editDesignButton.href = "event.html";
+
+    confirmButton.disabled = true;
+
+}
 
 
 // =========================
@@ -81,7 +200,6 @@ const bookingMessage =
 
 confirmButton.addEventListener("click", async function () {
 
-    // Get customer information
     const name =
         document.getElementById("booking-name")
             .value.trim();
@@ -97,8 +215,8 @@ confirmButton.addEventListener("click", async function () {
             .value.trim();
 
     const eventType =
-        document.getElementById("booking-event-type")
-            .value;
+        eventTypeInput.value;
+
 
     // =========================
     // VALIDATE INFORMATION
@@ -110,6 +228,7 @@ confirmButton.addEventListener("click", async function () {
             "Please complete all required fields and select an event date.";
 
         return;
+
     }
 
     if (!emailInput.checkValidity()) {
@@ -118,28 +237,67 @@ confirmButton.addEventListener("click", async function () {
             "Please enter a valid email address.";
 
         return;
+
     }
+
 
     // =========================
     // PREPARE BOOKING DATA
     // =========================
 
-    const booking = {
-        name: name,
-        email: email,
-        phone: phone,
-        eventType: eventType,
-        eventDate: selectedDate,
-        packageName: selectedFloralDesign || "Golden Garden",
-        draping: selectedDraping || "None",
-        lighting: selectedLighting || "None"
-    };
+    let booking;
+
+
+    // PREMADE PACKAGE BOOKING
+
+    if (isPackageBooking && selectedPackage) {
+
+        booking = {
+            name: name,
+            email: email,
+            phone: phone,
+            eventType: selectedPackage.eventType,
+            eventDate: selectedDate,
+            packageName: selectedPackage.packageName,
+            palette: selectedPackage.palette,
+            birthdayNumber: selectedPackage.birthdayNumber || "",
+            easelMessage: selectedPackage.easelMessage || "",
+            draping: "None",
+            lighting: "None"
+        };
+
+    }
+
+
+    // CUSTOM ARCH BOOKING
+
+    else {
+
+        booking = {
+            name: name,
+            email: email,
+            phone: phone,
+            eventType: eventType,
+            eventDate: selectedDate,
+            packageName: selectedFloralDesign || "Golden Garden",
+            draping: selectedDraping || "None",
+            lighting: selectedLighting || "None"
+        };
+
+    }
+
+
+    console.log("Booking data:", booking);
+
 
     // Prevent double submissions
+
     confirmButton.disabled = true;
+
     confirmButton.textContent = "Submitting...";
 
     bookingMessage.textContent = "";
+
 
     try {
 
@@ -160,6 +318,7 @@ confirmButton.addEventListener("click", async function () {
 
         const result = await response.json();
 
+
         // =========================
         // HANDLE SERVER ERRORS
         // =========================
@@ -172,7 +331,9 @@ confirmButton.addEventListener("click", async function () {
                 "Unable to submit your booking request.";
 
             return;
+
         }
+
 
         // =========================
         // SAVE SUCCESS INFORMATION
@@ -187,12 +348,14 @@ confirmButton.addEventListener("click", async function () {
             })
         );
 
+
         // =========================
         // REDIRECT TO SUCCESS PAGE
         // =========================
 
         window.location.href =
             "booking-success.html";
+
 
     } catch (error) {
 
@@ -210,6 +373,7 @@ confirmButton.addEventListener("click", async function () {
 
         confirmButton.textContent =
             "Submit Booking Request";
+
     }
 
 });
