@@ -194,11 +194,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Bridal Shower booking flow
+        // baby Shower booking flow
 
-        else if (bookingFlow === "bridal") {
+        else if (bookingFlow === "baby") {
 
-            window.location.href = "bridal-packages.html";
+            window.location.href = "baby-package.html";
 
         }
 

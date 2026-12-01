@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Baby Shower Packages | Haven Floral Rentals</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="birthday-packages.css">
+    <link rel="stylesheet" href="baby-packages.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Haven Floral Rentals">
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="event.html" class="active">Event</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="my-bookings.html">My Bookings</a>
+        </nav>
+    </header>
+
+    <main class="birthday-page">
+
+        <section class="birthday-intro">
+
+            <p class="birthday-label">HAVEN FLORAL RENTALS</p>
+
+            <h1>Baby Shower Packages</h1>
+
+            <p class="birthday-description">
+                Celebrate a beautiful new beginning with our
+                personalized baby shower arrangements.
+            </p>
+
+        </section>
+
+        <section class="birthday-package">
+
+            <!-- ARRANGEMENT PREVIEW -->
+
+            <div class="package-preview">
+
+                <div class="birthday-preview-stage">
+
+                    <img
+                        src="images/baby_arches/mixed.png"
+                        alt="Baby shower floral arrangement"
+                        class="birthday-arrangement-layer"
+                        id="baby-arrangement"
+                    >
+
+                </div>
+
+
+                <!-- EASEL PREVIEW -->
+
+                <div class="easel-preview">
+
+                    <h3>Personalized Easel Preview</h3>
+
+                    <div class="easel-preview-stage">
+
+                        <div class="easel-container">
+
+                            <img
+                                src="images/easel-blank.png"
+                                alt="Personalized easel"
+                                class="easel-image"
+                            >
+
+                            <div
+                                class="easel-text-overlay"
+                                id="easel-live-text"
+                            >
+                                Welcome Baby!
+                            </div>
+
+                            <img
+                                id="easel-photo-preview"
+                                class="easel-photo-overlay"
+                                alt="Customer uploaded design"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PACKAGE DETAILS -->
+
+            <div class="package-details">
+
+                <p class="package-label">
+                    SIGNATURE BABY SHOWER COLLECTION
+                </p>
+
+                <h2>The Sweet Beginnings Collection</h2>
+
+                <div class="gold-divider"></div>
+
+                <p class="package-description">
+                    A beautiful circular floral arrangement with
+                    soft pastel flowers, elegant draping, glowing
+                    lights and decorative BABY blocks.
+                </p>
+
+
+                <!-- PACKAGE INCLUDES -->
+
+                <div class="package-features">
+
+                    <h3>Package Includes</h3>
+
+                    <ul>
+                        <li>Circular gold floral arch</li>
+                        <li>Coordinating floral arrangements</li>
+                        <li>Elegant crossed draping</li>
+                        <li>Decorative hanging lights</li>
+                        <li>Stacked BABY letter blocks</li>
+                        <li>Personalized welcome easel</li>
+                        <li>Setup and breakdown</li>
+                    </ul>
+
+                </div>
+
+
+                <!-- CUSTOMIZATION -->
+
+                <div class="package-customization">
+
+                    <h3>Customize Your Package</h3>
+
+                    <div class="customization-grid">
+
+                        <!-- COLOR PALETTES -->
+
+                        <div class="customization-column">
+
+                            <h4>Choose Your Color Palette</h4>
+
+                            <div class="palette-options">
+
+                                <button
+                                    type="button"
+                                    class="palette-option"
+                                    data-palette="pink"
+                                >
+                                    <span class="baby-swatch pink"></span>
+                                    <span>Baby Pink</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="palette-option"
+                                    data-palette="blue"
+                                >
+                                    <span class="baby-swatch blue"></span>
+                                    <span>Baby Blue</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="palette-option selected"
+                                    data-palette="mixed"
+                                >
+                                    <span class="baby-swatch mixed"></span>
+                                    <span>Sweet Surprise</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="palette-option"
+                                    data-palette="ivory"
+                                >
+                                    <span class="baby-swatch ivory"></span>
+                                    <span>Little Blessing</span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EASEL CUSTOMIZATION -->
+
+                        <div class="customization-column">
+
+                            <h4>
+                                <label for="easel-message">
+                                    Easel Message
+                                </label>
+                            </h4>
+
+                            <input
+                                type="text"
+                                id="easel-message"
+                                class="easel-message-input"
+                                placeholder="Welcome Baby!"
+                                maxlength="40"
+                            >
+
+                            <p class="customization-hint">
+                                Personalize your baby shower welcome sign.
+                            </p>
+
+                            <h4>Upload a Custom Picture</h4>
+
+                            <div
+                                class="easel-upload-area"
+                                id="easel-upload-area"
+                            >
+
+                                <span class="upload-icon">↑</span>
+
+                                <p>Click or drag & drop an image here</p>
+
+                                <small>PNG or JPG (Max 10 MB)</small>
+
+                            </div>
+
+                            <input
+                                type="file"
+                                id="easel-photo-input"
+                                accept="image/png, image/jpeg"
+                                hidden
+                            >
+
+                            <button
+                                type="button"
+                                id="remove-easel-photo"
+                                class="remove-easel-photo"
+                                hidden
+                            >
+                                Remove Picture
+                            </button>
+
+
+                            <!-- EVENT DATE -->
+
+                            <h4>Event Date</h4>
+
+                            <div class="event-date-display">
+
+                                <span id="baby-selected-date">
+                                    Date selected during booking
+                                </span>
+
+                                <span>▦</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REVIEW BUTTON -->
+
+                    <button
+                        type="button"
+                        class="birthday-review-button"
+                        id="baby-review-button"
+                    >
+                        CONTINUE TO REVIEW <span>→</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="baby-packages.js"></script>
+
+</body>
+
+</html>
