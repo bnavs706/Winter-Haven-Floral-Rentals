@@ -141,14 +141,13 @@ if (isPackageBooking && selectedPackage) {
     }
 
 
-    // Bridal Shower package
+    else if (selectedPackage.eventType === "Baby Shower") {
 
-    else if (selectedPackage.eventType === "Bridal Shower") {
+    document.getElementById("review-number-section").hidden = true;
 
-        editDesignButton.href = "bridal-packages.html";
+    editDesignButton.href = "baby-package.html";
 
     }
-
 }
 
 

@@ -1,100 +1,404 @@
 console.log("Arch designer JavaScript is working!");
-localStorage.setItem("selectedFloralDesign", "Golden Garden");
-localStorage.setItem("selectedDraping", "None");
-localStorage.setItem("selectedLighting", "None");
+
 
 // =========================
-// FLORAL DESIGN
+// FLORAL DESIGN CATALOG
 // =========================
 
-const floralOptions = document.querySelectorAll(".floral-option");
+const floralDesigns = [
+
+    {
+        name: "Golden Garden",
+        image: "images/archcreator-arches/arch1.png"
+    },
+
+    {
+        name: "Purple Garden",
+        image: "images/archcreator-arches/arch2.png"
+    },
+
+    {
+        name: "Royal Blue",
+        image: "images/archcreator-arches/blue.png"
+    },
+
+    {
+        name: "Pink and Blue",
+        image: "images/archcreator-arches/pinkblue-arch.png"
+    },
+
+    {
+        name: "Blushing Romance",
+        image: "images/archcreator-arches/pinkwhite.png"
+    },
+
+    {
+        name: "Romantic Garden",
+        image: "images/archcreator-arches/redpinkwhite-arch.png"
+    },
+
+    {
+        name: "Eternal Romance",
+        image: "images/archcreator-arches/redwhite.png"
+    },
+
+    {
+        name: "White Elegance",
+        image: "images/archcreator-arches/whiteshrubhalf-arch.png"
+    },
+
+    {
+        name: "Golden Sunshine",
+        image: "images/archcreator-arches/yellowgold.png"
+    }
+
+];
+
+
+// =========================
+// DRAPING CATALOG
+// =========================
+
+const drapeDesigns = [
+
+    {
+        name: "None",
+        image: ""
+    },
+
+    {
+        name: "Orange and White",
+        image: "images/drapes/orangewhite-drapes.png"
+    },
+
+    {
+        name: "Pink and Blue",
+        image: "images/drapes/pinkblue-drapes.png"
+    },
+
+    {
+        name: "Pink and White",
+        image: "images/drapes/pinkwhite-drapes.png"
+    },
+
+    {
+        name: "Purple Drapes",
+        image: "images/drapes/purple-drapes.png"
+    },
+
+    {
+        name: "Red Drapes",
+        image: "images/drapes/red-drapes.png"
+    },
+
+    {
+        name: "Red T-Shaped Drapes",
+        image: "images/drapes/redtshaped-drapes.png"
+    },
+
+    {
+        name: "Red and White",
+        image: "images/drapes/redwhite-drapes.png"
+    },
+
+    {
+        name: "Red and White Side Drapes",
+        image: "images/drapes/redwhiteside-drapes.png"
+    },
+
+    {
+        name: "Classic White",
+        image: "images/drapes/white-drapes.png"
+    },
+
+    {
+        name: "White Left Drape",
+        image: "images/drapes/whiteleft_drape.png"
+    },
+
+    {
+        name: "White Middle Drape",
+        image: "images/drapes/whitemiddle_drape.png"
+    },
+
+    {
+        name: "White Right Drape",
+        image: "images/drapes/whiteright_drape.png"
+    },
+
+    {
+        name: "White Side Drapes",
+        image: "images/drapes/whiteside-drapes.png"
+    }
+
+];
+
+
+// =========================
+// GET PAGE ELEMENTS
+// =========================
+
+const floralContainer =
+    document.querySelector(".floral-options");
+
+const drapeContainer =
+    document.querySelector(".drape-options");
 
 const archPreviewImage =
     document.getElementById("arch-preview-image");
 
-const selectedDesign =
-    document.getElementById("selected-design");
-
-
-floralOptions.forEach(function (option) {
-
-    option.addEventListener("click", function () {
-
-        // Remove selected style from all floral options
-        floralOptions.forEach(function (button) {
-            button.classList.remove("selected");
-        });
-
-        // Highlight selected floral design
-        option.classList.add("selected");
-
-        // Get image stored in button
-        const newImage = option.dataset.image;
-
-        // Change floral arch preview
-        archPreviewImage.src = newImage;
-
-        // Get design name
-        const designName =
-            option.querySelector("span").textContent;
-            localStorage.setItem("selectedFloralDesign", designName);
-        // Update selected design text
-        selectedDesign.textContent =
-            "Selected: " + designName;
-
-        console.log("Selected design:", designName);
-
-    });
-
-});
-
-
-// =========================
-// LIGHTING
-// =========================
-
-const lightOptions = document.querySelectorAll(".light-option");
+const drapePreviewImage =
+    document.getElementById("drape-preview-image");
 
 const lightPreviewImage =
     document.getElementById("light-preview-image");
 
+const selectedDesign =
+    document.getElementById("selected-design");
+
+const selectedDraping =
+    document.getElementById("selected-draping");
+
+
+// =========================
+// CURRENT SELECTIONS
+// =========================
+
+let currentFloral = floralDesigns[0];
+
+let currentDrape = drapeDesigns[0];
+
+let currentLighting = "None";
+
+
+// =========================
+// GENERATE FLORAL OPTIONS
+// =========================
+
+function generateFloralOptions() {
+
+    floralContainer.innerHTML = "";
+
+    floralDesigns.forEach(function (design, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.classList.add("floral-option");
+
+        button.dataset.image = design.image;
+
+        button.dataset.name = design.name;
+
+        if (index === 0) {
+
+            button.classList.add("selected");
+
+        }
+
+        button.innerHTML = `
+            <img src="${design.image}" alt="${design.name}">
+            <span>${design.name}</span>
+        `;
+
+        button.addEventListener("click", function () {
+
+            selectFloralDesign(design, button);
+
+        });
+
+        floralContainer.appendChild(button);
+
+    });
+
+}
+
+
+// =========================
+// SELECT FLORAL DESIGN
+// =========================
+
+function selectFloralDesign(design, button) {
+
+    const floralOptions =
+        document.querySelectorAll(".floral-option");
+
+    floralOptions.forEach(function (option) {
+
+        option.classList.remove("selected");
+
+    });
+
+    button.classList.add("selected");
+
+    currentFloral = design;
+
+    archPreviewImage.src = design.image;
+
+    selectedDesign.textContent =
+        "Selected: " + design.name;
+
+    localStorage.setItem(
+        "selectedFloralDesign",
+        design.name
+    );
+
+    console.log("Selected floral design:", design.name);
+
+}
+
+
+// =========================
+// GENERATE DRAPING OPTIONS
+// =========================
+
+function generateDrapeOptions() {
+
+    drapeContainer.innerHTML = "";
+
+    drapeDesigns.forEach(function (design, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.classList.add("drape-option");
+
+        button.dataset.image = design.image;
+
+        button.dataset.name = design.name;
+
+        if (index === 0) {
+
+            button.classList.add("selected");
+
+        }
+
+        if (design.image === "") {
+
+            button.innerHTML = `
+                <div class="no-drape-icon">∅</div>
+                <span>None</span>
+            `;
+
+        } else {
+
+            button.innerHTML = `
+                <img src="${design.image}" alt="${design.name}">
+                <span>${design.name}</span>
+            `;
+
+        }
+
+        button.addEventListener("click", function () {
+
+            selectDrapeDesign(design, button);
+
+        });
+
+        drapeContainer.appendChild(button);
+
+    });
+
+}
+
+
+// =========================
+// SELECT DRAPING DESIGN
+// =========================
+
+function selectDrapeDesign(design, button) {
+
+    const drapeOptions =
+        document.querySelectorAll(".drape-option");
+
+    drapeOptions.forEach(function (option) {
+
+        option.classList.remove("selected");
+
+    });
+
+    button.classList.add("selected");
+
+    currentDrape = design;
+
+    if (design.image === "") {
+
+        drapePreviewImage.removeAttribute("src");
+
+        drapePreviewImage.style.display = "none";
+
+    } else {
+
+        drapePreviewImage.src = design.image;
+
+        drapePreviewImage.style.display = "block";
+
+    }
+
+    if (selectedDraping) {
+
+        selectedDraping.textContent =
+            "Selected: " + design.name;
+
+    }
+
+    localStorage.setItem(
+        "selectedDraping",
+        design.name
+    );
+
+    console.log("Selected draping:", design.name);
+
+}
+
+
+// =========================
+// LIGHTING OPTIONS
+// =========================
+
+const lightOptions =
+    document.querySelectorAll(".light-option");
 
 lightOptions.forEach(function (option) {
 
     option.addEventListener("click", function () {
 
-        // Remove selected style from lighting buttons
         lightOptions.forEach(function (button) {
+
             button.classList.remove("selected");
+
         });
 
-        // Highlight selected option
         option.classList.add("selected");
 
-        // Get light image
         const lightImage = option.dataset.image;
-        if (lightImage === "") {
-        localStorage.setItem("selectedLighting", "None");
-        }    else {
-         localStorage.setItem("selectedLighting", "Hanging Lights");
-        }
-        // None selected
+
         if (lightImage === "") {
 
-            lightPreviewImage.src = "";
+            lightPreviewImage.removeAttribute("src");
+
             lightPreviewImage.style.display = "none";
 
-            console.log("Lighting: None");
+            currentLighting = "None";
 
         } else {
 
-            // Show lights
             lightPreviewImage.src = lightImage;
+
             lightPreviewImage.style.display = "block";
 
-            console.log("Lighting: Hanging Lights");
+            currentLighting = "Hanging Lights";
 
         }
+
+        localStorage.setItem(
+            "selectedLighting",
+            currentLighting
+        );
+
+        console.log("Selected lighting:", currentLighting);
 
     });
 
@@ -102,52 +406,72 @@ lightOptions.forEach(function (option) {
 
 
 // =========================
-// DRAPING
+// INITIALIZE ARCH DESIGNER
 // =========================
 
-const drapeOptions = document.querySelectorAll(".drape-option");
+function initializeDesigner() {
 
-const drapePreviewImage =
-    document.getElementById("drape-preview-image");
+    generateFloralOptions();
+
+    generateDrapeOptions();
+
+    archPreviewImage.src = currentFloral.image;
+
+    drapePreviewImage.style.display = "none";
+
+    lightPreviewImage.style.display = "none";
+
+    selectedDesign.textContent =
+        "Selected: " + currentFloral.name;
+
+    if (selectedDraping) {
+
+        selectedDraping.textContent = "Selected: None";
+
+    }
+
+    localStorage.setItem(
+        "selectedFloralDesign",
+        currentFloral.name
+    );
+
+    localStorage.setItem(
+        "selectedDraping",
+        currentDrape.name
+    );
+
+    localStorage.setItem(
+        "selectedLighting",
+        currentLighting
+    );
+
+}
+
+initializeDesigner();
 
 
-drapeOptions.forEach(function (option) {
+// =========================
+// CONTINUE TO REVIEW
+// =========================
 
-    option.addEventListener("click", function () {
+const continueButton =
+    document.querySelector(".arch-continue");
 
-        // Remove selected style from drape buttons
-        drapeOptions.forEach(function (button) {
-            button.classList.remove("selected");
-        });
+continueButton.addEventListener("click", function () {
 
-        // Highlight selected option
-        option.classList.add("selected");
+    localStorage.setItem(
+        "selectedFloralDesign",
+        currentFloral.name
+    );
 
-        // Get drape image
-        const drapeImage = option.dataset.image;
-        if (drapeImage === "") {
-        localStorage.setItem("selectedDraping", "None");
-        } else {
-        localStorage.setItem("selectedDraping", "Drapes");
-         }
-        // None selected
-        if (drapeImage === "") {
+    localStorage.setItem(
+        "selectedDraping",
+        currentDrape.name
+    );
 
-            drapePreviewImage.src = "";
-            drapePreviewImage.style.display = "none";
-
-            console.log("Draping: None");
-
-        } else {
-
-            // Show drapes
-            drapePreviewImage.src = drapeImage;
-            drapePreviewImage.style.display = "block";
-
-            console.log("Draping: Drapes");
-
-        }
-
-    });
+    localStorage.setItem(
+        "selectedLighting",
+        currentLighting
+    );
 
 });

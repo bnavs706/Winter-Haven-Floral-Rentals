@@ -1,0 +1,73 @@
+/* BABY SHOWER COLOR SWATCHES */
+
+.baby-swatch {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 1px solid #c6a15b;
+}
+
+
+/* Baby Pink */
+
+.baby-swatch.pink {
+    background: linear-gradient(
+        135deg,
+        #efb7c8,
+        #fff4df
+    );
+}
+
+
+/* Baby Blue */
+
+.baby-swatch.blue {
+    background: linear-gradient(
+        135deg,
+        #a9cdec,
+        #fff4df
+    );
+}
+
+
+/* Sweet Surprise */
+
+.baby-swatch.mixed {
+    background: linear-gradient(
+        90deg,
+        #efb7c8 50%,
+        #a9cdec 50%
+    );
+}
+
+
+/* Little Blessing */
+
+.baby-swatch.ivory {
+    background: linear-gradient(
+        135deg,
+        #e9dcc1,
+        #fff9ed
+    );
+}
+
+
+/* ARRANGEMENT PREVIEW */
+
+#baby-arrangement {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* PALETTE BUTTONS */
+
+.palette-option[data-palette] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
