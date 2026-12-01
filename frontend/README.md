@@ -32,3 +32,13 @@ This is for the particular clients who want to be more in depth with the design 
 This is will be designed around the business owner's schedule. They will be able to include their availability for user's to see and choose from.
 (Data Base)
 Allows client to see what is in use/ or currently available. Ideally a piece should always be available but if equipment gets damaged it can reflected on the site so there is no confusion on checkout
+
+FINAL CHANGES MADE
+
+Added new features for arch creator, there is a wide variety options for drapes and gardens.
+
+Pre-packages are the premade options so they just have a selection to pick from such as birthday party, baby shower and wedding. Each one includes a customizable easel.
+
+
+
+
