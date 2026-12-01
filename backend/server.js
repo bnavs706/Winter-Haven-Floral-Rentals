@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const cors = require("cors");
@@ -9,6 +8,9 @@ const contactRoutes = require("./routes/contactRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const bookingVerificationRoutes =
     require("./routes/bookingVerificationRoutes");
+
+// Owner routes
+const ownerRoutes = require("./routes/ownerRoutes");
 
 // Initialize Express
 const app = express();
@@ -22,6 +24,9 @@ app.use(express.json());
 app.use("/api", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/bookings", bookingVerificationRoutes);
+
+// Owner dashboard API
+app.use("/api/owner", ownerRoutes);
 
 // Test endpoint
 app.get("/api/hello", (req, res) => {
